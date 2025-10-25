@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>招财树 H5 页面</title>
+<style>
+  body {
+    margin: 0;
+    background-color: black;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+  }
+  .tree {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%);
+    width: 720px;
+    animation: sway 3s ease-in-out infinite alternate;
+  }
+  @keyframes sway {
+    from { transform: translate(-50%, -60%) rotate(-2deg); }
+    to   { transform: translate(-50%, -60%) rotate(2deg); }
+  }
+  .bag {
+    position: absolute;
+    bottom: 20px;
+    width: 110px;
+  }
+  .bag.left { left: 10px; }
+  .bag.right { right: 10px; }
+  .coin {
+    position: absolute;
+    width: 30px;
+    animation: fall 1.2s ease-in forwards;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(80vh); opacity: 0; }
+  }
+  .plus {
+    position: absolute;
+    color: gold;
+    font-size: 22px;
+    font-weight: bold;
+    animation: floatUp 1s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-40px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 招财树（替换链接为你自己的资源） -->
+  <img class="tree" src="./1.png" alt="招财树">
+
+  <!-- 左右福袋（替换链接为你自己的资源） -->
+  <img class="bag left"  src="./2.webp" alt="福袋">
+  <img class="bag right" src="./2.webp" alt="福袋">
+
+  <script>
+    document.body.addEventListener('click', (e) => {
+      // 创建金币（你也可以替换为金币图标链接）
+      const coin = document.createElement('img');
+      coin.src = './3.png';
+      coin.className = 'coin';
+      coin.style.left = (e.clientX - 15) + 'px';
+      coin.style.top  = (e.clientY - 15) + 'px';
+      document.body.appendChild(coin);
+
+      // 创建 +1
+      const plus = document.createElement('div');
+      plus.className = 'plus';
+      plus.textContent = '+1';
+      plus.style.left = e.clientX + 'px';
+      plus.style.top  = e.clientY + 'px';
+      document.body.appendChild(plus);
+
+      // 删除动画结束后的元素
+      setTimeout(() => {
+        coin.remove();
+        plus.remove();
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
